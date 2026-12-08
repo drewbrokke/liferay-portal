@@ -21,7 +21,7 @@
 		taxonomyCategoryItems = taxonomyCategories.items![]
 	/>
 
-	<#if (taxonomyCategories.lastPage!1) gt 1>
+	<#if taxonomyCategories.lastPage?? && taxonomyCategories.lastPage gt 1>
 		<#list 2..taxonomyCategories.lastPage as taxonomyCategoriesPage>
 			<#assign taxonomyCategoryItems = taxonomyCategoryItems + restClient.get(taxonomyCategoriesURL + taxonomyCategoriesPage?c).items![] />
 		</#list>
